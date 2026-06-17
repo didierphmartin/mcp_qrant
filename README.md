@@ -8,7 +8,19 @@ Inference embeds → store/search. The server embeds nothing.
 2. `cp .env.example .env` and fill in `QDRANT_URL` + `QDRANT_API_KEY`.
 3. Enable **Cloud Inference** on the cluster (Qdrant console → cluster → Inference).
 4. Serve under XAMPP: endpoint is `http://localhost/vector/public/index.php`
-   (or map a vhost / rewrite to `…/vector/mcp`).
+   (or `http://localhost/vector/public/`). Optionally map a vhost with
+   `DocumentRoot …/vector/public` for a cleaner `…/vector/mcp` URL.
+
+## Security (important when serving from htdocs)
+The whole project sits under the XAMPP web root, but **only `public/` is meant to
+be reachable**. A whitelist `.htaccess` pair enforces this:
+- `.htaccess` (project root) → `Require all denied` — blocks `.env`, `.git/`,
+  `src/`, `vendor/`, `composer.*`, `docs/`, `tests/` (all return 403).
+- `public/.htaccess` → `Require all granted` — re-allows the entry point.
+
+Requires Apache `AllowOverride All` (XAMPP default). If you instead point a vhost
+`DocumentRoot` at `public/`, the rest of the tree is never exposed and these files
+are belt-and-braces. **Never expose `.env` over HTTP — it holds your API key.**
 
 ## MCP endpoint
 `POST` the MCP endpoint with JSON-RPC. `initialize` returns an `Mcp-Session-Id`
