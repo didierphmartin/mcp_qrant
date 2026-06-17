@@ -8,6 +8,7 @@ use Vector\Qdrant\CurlTransport;
 use Vector\Qdrant\ModelRegistry;
 use Vector\Mcp\Tools\QdrantStore;
 use Vector\Mcp\Tools\QdrantFind;
+use Vector\Support\Env;
 
 final class LiveQdrantTest extends TestCase
 {
@@ -17,10 +18,13 @@ final class LiveQdrantTest extends TestCase
 
     protected function setUp(): void
     {
-        $url = getenv('QDRANT_URL');
-        $key = getenv('QDRANT_API_KEY');
-        if ($url === false || $key === false || $url === '' || $key === '') {
-            $this->markTestSkipped('Set QDRANT_URL + QDRANT_API_KEY to run live integration test.');
+        // Load credentials from .env via PHP (never through the shell, so secrets
+        // are never echoed). Falls back to real env vars for CI.
+        Env::load(dirname(__DIR__, 2) . '/.env');
+        $url = (string) (Env::get('QDRANT_URL') ?? '');
+        $key = (string) (Env::get('QDRANT_API_KEY') ?? '');
+        if ($url === '' || $key === '' || str_contains($url, '<') || str_contains($key, '<')) {
+            $this->markTestSkipped('Set QDRANT_URL + QDRANT_API_KEY in .env (or env) to run live integration test.');
         }
         $this->collection = 'mcp_it_' . substr(bin2hex(random_bytes(4)), 0, 8);
         $this->client = new Client(new CurlTransport(rtrim($url, '/'), $key));
