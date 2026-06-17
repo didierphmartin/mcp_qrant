@@ -29,6 +29,7 @@ final class QdrantStore implements ToolInterface
                     'metadata'        => ['type' => 'object', 'description' => 'Optional payload metadata'],
                     'collection_name' => ['type' => 'string'],
                     'model'           => ['type' => 'string', 'description' => 'Cloud Inference model id'],
+                    'dimensions'      => ['type' => 'integer', 'description' => 'Vector size override, for models not in the dimension map (used only when auto-creating the collection)'],
                 ],
                 'required' => ['information'],
             ],
