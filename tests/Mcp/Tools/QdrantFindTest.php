@@ -49,6 +49,7 @@ final class QdrantFindTest extends TestCase
         $text = $result['content'][0]['text'];
         $this->assertStringContainsString('first', $text);
         $this->assertStringContainsString('second', $text);
+        $this->assertStringContainsString('[0.9100]', $text); // 4-decimal score prefix
         $this->assertFalse($result['isError']);
     }
 
