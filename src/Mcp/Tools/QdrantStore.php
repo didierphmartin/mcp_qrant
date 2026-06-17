@@ -21,14 +21,14 @@ final class QdrantStore implements ToolInterface
     public function schema(): array
     {
         return [
-            'description' => 'Store a text chunk in Qdrant. Qdrant Cloud Inference embeds it server-side.',
+            'description' => 'Add a piece of text to the Qdrant vector knowledge base so it can later be retrieved by meaning. Use this to remember or ingest documents, notes, or chunks for semantic search. Pass the raw text in "information"; it is embedded and indexed automatically.',
             'inputSchema' => [
                 'type' => 'object',
                 'properties' => [
-                    'information'     => ['type' => 'string', 'description' => 'Text to embed and store'],
-                    'metadata'        => ['type' => 'object', 'description' => 'Optional payload metadata'],
-                    'collection_name' => ['type' => 'string'],
-                    'model'           => ['type' => 'string', 'description' => 'Cloud Inference model id'],
+                    'information'     => ['type' => 'string', 'description' => 'The text content to store and make searchable.'],
+                    'metadata'        => ['type' => 'object', 'description' => 'Optional JSON metadata stored alongside the text (e.g. source, title, tags).'],
+                    'collection_name' => ['type' => 'string', 'description' => 'Optional knowledge-base (collection) name; defaults to the server default.'],
+                    'model'           => ['type' => 'string', 'description' => 'Optional embedding model id; defaults to the server default.'],
                     'dimensions'      => ['type' => 'integer', 'description' => 'Vector size override, for models not in the dimension map (used only when auto-creating the collection)'],
                 ],
                 'required' => ['information'],

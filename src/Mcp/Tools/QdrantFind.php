@@ -19,14 +19,14 @@ final class QdrantFind implements ToolInterface
     public function schema(): array
     {
         return [
-            'description' => 'Search Qdrant with a natural-language query. Qdrant Cloud Inference embeds the query.',
+            'description' => 'Search the Qdrant vector knowledge base by meaning (semantic search) and return the most relevant stored texts. Use this to recall or look up information previously stored with qdrant-store, using a natural-language query.',
             'inputSchema' => [
                 'type' => 'object',
                 'properties' => [
-                    'query'           => ['type' => 'string', 'description' => 'Natural-language query'],
-                    'limit'           => ['type' => 'integer', 'description' => 'Max results (default 10)'],
-                    'collection_name' => ['type' => 'string'],
-                    'model'           => ['type' => 'string'],
+                    'query'           => ['type' => 'string', 'description' => 'Natural-language description of what to find.'],
+                    'limit'           => ['type' => 'integer', 'description' => 'Maximum number of results to return (default 10).'],
+                    'collection_name' => ['type' => 'string', 'description' => 'Optional knowledge-base (collection) name; defaults to the server default.'],
+                    'model'           => ['type' => 'string', 'description' => 'Optional embedding model id; defaults to the server default.'],
                 ],
                 'required' => ['query'],
             ],
