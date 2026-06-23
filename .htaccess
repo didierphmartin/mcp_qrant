@@ -1,4 +1,0 @@
-# Security: this whole project sits under the XAMPP web root, but only public/
-# should be reachable over HTTP. Deny everything here; public/.htaccess re-allows
-# the entry point. Protects .env, .git, src/, vendor/, composer files, docs, tests.
-Require all denied

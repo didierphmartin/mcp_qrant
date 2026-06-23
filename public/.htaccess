@@ -1,3 +1,0 @@
-# Public entry point — re-allow web access (overrides the deny-all at the project root).
-Require all granted
-DirectoryIndex index.php
