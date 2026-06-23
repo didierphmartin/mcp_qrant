@@ -12,7 +12,10 @@ class QdrantProvider:
     def connect(self, connection: dict) -> QdrantClient:
         mode = connection.get("mode", "local")
         if mode == "remote":
-            return QdrantClient(url=connection.get("url"), api_key=connection.get("api_key") or None)
+            url = connection.get("url")
+            if not url:
+                raise StoreError("qdrant remote mode needs a 'url'")
+            return QdrantClient(url=url, api_key=connection.get("api_key") or None)
         path = connection.get("path")
         if not path:
             raise StoreError("qdrant local mode needs a 'path'")

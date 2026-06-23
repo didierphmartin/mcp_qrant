@@ -19,7 +19,7 @@ def test_flags():
     assert p.name == "qdrant" and p.embeds_internally is True
 
 
-def test_store_passes_text(monkeypatch):
+def test_store_passes_text():
     p = QdrantProvider()
     c = FakeClient()
     out = p.store(c, "learn_docs", [{"text": "hello", "metadata": {"source": "a.txt"}}], None)
