@@ -1,5 +1,5 @@
 fastapi>=0.110
 uvicorn>=0.29
-qdrant-client[fastembed]>=1.9,<1.17
+qdrant-client[fastembed]>=1.9,<1.19
 pytest>=8
 httpx>=0.27
