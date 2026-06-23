@@ -2,6 +2,7 @@ from config import AppConfig
 
 
 def test_defaults(monkeypatch):
+    monkeypatch.delenv("MCPQ_HOST", raising=False)
     monkeypatch.delenv("MCPQ_PORT", raising=False)
     monkeypatch.delenv("MCPQ_PROVIDERS_DIR", raising=False)
     cfg = AppConfig.from_env()
