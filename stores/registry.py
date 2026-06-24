@@ -3,10 +3,14 @@ from __future__ import annotations
 from config import AppConfig
 from descriptors import load_descriptors
 from stores.base import VectorStoreProvider
+from stores.pgvector import PgVectorProvider
 from stores.qdrant import QdrantProvider
 
 # provider name -> factory (only implemented providers; others are descriptor-only)
-_IMPL = {"qdrant": lambda d: QdrantProvider()}
+_IMPL = {
+    "qdrant": lambda d: QdrantProvider(),
+    "pgvector": lambda d: PgVectorProvider(),
+}
 
 
 def build_registry(cfg: AppConfig) -> dict[str, VectorStoreProvider]:

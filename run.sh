@@ -15,4 +15,5 @@ sleep 2
 nohup .venv/bin/python server.py > /tmp/mcp_qrant.log 2>&1 &
 sleep 4
 echo "mcp_qrant up on http://127.0.0.1:8008/mcp"
-echo "  Qdrant: mode=$MCPQ_QDRANT_MODE path=$MCPQ_QDRANT_PATH"
+echo "  Qdrant:   mode=$MCPQ_QDRANT_MODE path=$MCPQ_QDRANT_PATH"
+echo "  pgvector: dsn=${MCPQ_PGVECTOR_DSN:+set} openai_key=${MCPQ_OPENAI_API_KEY:+set} embedding=${MCPQ_EMBEDDING:-openai:text-embedding-3-small}"

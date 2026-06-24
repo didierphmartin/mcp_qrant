@@ -14,8 +14,8 @@ def test_loads_ten(tmp_path):
     reg = load_descriptors(str(tmp_path))
     assert set(reg) == TEN
     assert reg["qdrant"].available is True and reg["qdrant"].embeds_internally is True
-    assert reg["pgvector"].available is False and reg["pgvector"].embeds_internally is False
-    assert all(reg[n].available is False for n in TEN - {"qdrant"})
+    assert reg["pgvector"].available is True and reg["pgvector"].embeds_internally is False
+    assert all(reg[n].available is False for n in TEN - {"qdrant", "pgvector"})
 
 
 def test_missing_field_raises(tmp_path):

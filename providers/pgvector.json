@@ -1,6 +1,6 @@
 {
   "name": "pgvector", "label": "PostgreSQL + pgvector", "description": "Postgres pgvector (embeddings computed by the MCP)",
-  "available": false, "embeds_internally": false,
+  "available": true, "embeds_internally": false,
   "connection_schema": {"fields": [
     {"name": "dsn", "label": "Postgres DSN", "type": "password", "required": true, "mask": true}]}
 }

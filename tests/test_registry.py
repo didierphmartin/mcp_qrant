@@ -5,8 +5,8 @@ def test_payload_lists_ten():
     payload = {p["name"]: p for p in providers_payload(AppConfig())}
     assert len(payload) == 10
     assert payload["qdrant"]["available"] is True and payload["qdrant"]["embeds_internally"] is True
-    assert payload["pgvector"]["available"] is False
+    assert payload["pgvector"]["available"] is True and payload["pgvector"]["embeds_internally"] is False
 
 def test_registry_only_functional():
     reg = build_registry(AppConfig())
-    assert set(reg) == {"qdrant"}            # only the implemented + available one
+    assert set(reg) == {"qdrant", "pgvector"}   # both implemented + available
