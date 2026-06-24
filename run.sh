@@ -5,6 +5,12 @@
 set -u
 cd "$(dirname "$0")"
 
+# Load local config/secrets if present (gitignored) — DSN, OpenAI key, paths —
+# so they survive restarts without being retyped. Edit .env to change them.
+if [ -f .env ]; then
+    set -a; . ./.env; set +a
+fi
+
 export MCPQ_QDRANT_MODE="${MCPQ_QDRANT_MODE:-local}"
 export MCPQ_QDRANT_PATH="${MCPQ_QDRANT_PATH:-$HOME/mcp_qrant_storage}"
 
