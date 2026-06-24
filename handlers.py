@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 from config import AppConfig
 from embedding import catalog
 from stores.registry import build_registry, providers_payload
@@ -19,6 +21,11 @@ class Handlers:
     def _provider(self, args: dict):
         return self.registry.get(str(args.get("provider", "")))
 
+    def _collection(self, args: dict) -> str:
+        # Collection from the call, else this server's default (like the old
+        # double's COLLECTION_NAME) — so the node's Collection field is optional.
+        return str(args.get("collection") or os.environ.get("MCPQ_COLLECTION") or "documents")
+
     def test_connection(self, args: dict) -> dict:
         p = self._provider(args)
         if p is None:
@@ -31,7 +38,7 @@ class Handlers:
             return {"error": True, "code": "unknown_provider", "message": "unknown or unavailable provider"}
         try:
             conn = p.connect(args.get("connection") or {})
-            return p.store(conn, str(args.get("collection", "")), list(args.get("items") or []), args.get("embedding"))
+            return p.store(conn, self._collection(args), list(args.get("items") or []), args.get("embedding"))
         except Exception as e:  # noqa: BLE001
             return {"error": True, "code": "store_failed", "message": str(e)}
 
@@ -41,7 +48,7 @@ class Handlers:
             return {"error": True, "code": "unknown_provider", "message": "unknown or unavailable provider"}
         try:
             conn = p.connect(args.get("connection") or {})
-            return p.find(conn, str(args.get("collection", "")), str(args.get("query", "")),
+            return p.find(conn, self._collection(args), str(args.get("query", "")),
                           int(args.get("limit", 10)), args.get("embedding"))
         except Exception as e:  # noqa: BLE001
             return {"error": True, "code": "find_failed", "message": str(e)}

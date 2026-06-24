@@ -31,3 +31,13 @@ def test_qdrant_store_find_roundtrip(H, tmp_path):
     assert s["stored"] == 1
     r = h.find({"provider": "qdrant", "connection": conn, "collection": "t", "query": "where did the cat sit", "limit": 3})
     assert r["results"] and "cat" in r["results"][0]["text"]
+
+
+def test_collection_defaults(H, monkeypatch):
+    # blank collection -> env default; env default -> built-in "documents".
+    h, _ = H
+    monkeypatch.setenv("MCPQ_COLLECTION", "my_default")
+    assert h._collection({}) == "my_default"
+    assert h._collection({"collection": "explicit"}) == "explicit"  # call value wins
+    monkeypatch.delenv("MCPQ_COLLECTION", raising=False)
+    assert h._collection({}) == "documents"
