@@ -48,6 +48,7 @@ def create_app(cfg: AppConfig) -> FastAPI:
 
     @app.post("/")
     @app.post("/mcp")
+    @app.post("/mcp/")
     async def rpc(request: Request):
         body = await request.json()
         i, method, params = body.get("id"), body.get("method"), body.get("params") or {}
