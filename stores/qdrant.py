@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+
 from qdrant_client import QdrantClient
 
 from stores.base import StoreError, VectorStoreProvider
@@ -10,15 +12,21 @@ class QdrantProvider:
     embeds_internally = True  # qdrant_client[fastembed] embeds text on add/query
 
     def connect(self, connection: dict) -> QdrantClient:
-        mode = connection.get("mode", "local")
+        # Per-call connection (from the node's Connection box) takes priority;
+        # when a field is blank we fall back to this server's own env config
+        # (MCPQ_QDRANT_*), so a server can own its Qdrant like the old double
+        # while other DBs / instances are still reachable per call.
+        connection = connection or {}
+        mode = connection.get("mode") or os.environ.get("MCPQ_QDRANT_MODE") or "local"
         if mode == "remote":
-            url = connection.get("url")
+            url = connection.get("url") or os.environ.get("MCPQ_QDRANT_URL")
             if not url:
-                raise StoreError("qdrant remote mode needs a 'url'")
-            return QdrantClient(url=url, api_key=connection.get("api_key") or None)
-        path = connection.get("path")
+                raise StoreError("qdrant remote mode needs a 'url' (connection.url or MCPQ_QDRANT_URL)")
+            api_key = connection.get("api_key") or os.environ.get("MCPQ_QDRANT_API_KEY") or None
+            return QdrantClient(url=url, api_key=api_key)
+        path = connection.get("path") or os.environ.get("MCPQ_QDRANT_PATH")
         if not path:
-            raise StoreError("qdrant local mode needs a 'path'")
+            raise StoreError("qdrant local mode needs a 'path' (connection.path or MCPQ_QDRANT_PATH)")
         return QdrantClient(path=path)
 
     def test_connection(self, connection: dict) -> dict:
